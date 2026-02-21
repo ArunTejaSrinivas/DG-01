@@ -45,7 +45,7 @@
             "metadata": {
                 "description": "The size of the Web Server VMs Created"
             },
-            "defaultValue": "Standard_B1s"
+            "defaultValue": "Standard_DS1"
         },
         "numberOfWebSrvs": {
             "type": "int",
@@ -60,7 +60,7 @@
                 5,
                 6
             ],
-            "defaultValue": 2
+            "defaultValue": 1
         },
         "sqlVMSize": {
             "type": "string",
@@ -77,7 +77,7 @@
             "metadata": {
                 "description": "The size of the SQL VM Created"
             },
-            "defaultValue": "Standard_B1s"
+            "defaultValue": "Standard_DS1"
         },
         "storageAccountType": {
             "type": "string",
