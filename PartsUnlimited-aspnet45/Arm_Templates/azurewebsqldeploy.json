@@ -293,19 +293,17 @@
                 ]
             }
         },
-        {
-            "name": "[variables('storageName')]",
-            "type": "Microsoft.Storage/storageAccounts",
-            "location": "[resourceGroup().location]",
-            "apiVersion": "[variables('apiVersion')]",
-            "dependsOn": [],
-            "tags": {
-                "displayName": "StorageForEnv"
-            },
-            "properties": {
-                "accountType": "[parameters('storageAccountType')]"
-            }
-        },
+       {
+  "name": "[variables('storageName')]",
+  "type": "Microsoft.Storage/storageAccounts",
+  "location": "[resourceGroup().location]",
+  "apiVersion": "2022-09-01",
+  "sku": {
+    "name": "[parameters('storageAccountType')]"
+  },
+  "kind": "StorageV2",
+  "properties": {}
+},
         {
             "name": "[variables('sqlPublicIP')]",
             "type": "Microsoft.Network/publicIPAddresses",
@@ -357,7 +355,7 @@
             "name": "[concat(parameters('envPrefixName'), 'sqlSrv14')]",
             "type": "Microsoft.Compute/virtualMachines",
             "location": "[resourceGroup().location]",
-            "apiVersion": "[variables('apiVersion')]",
+            "apiVersion": "2022-08-01",
             "dependsOn": [
                 "[concat('Microsoft.Storage/storageAccounts/', variables('storageName'))]",
                 "[concat('Microsoft.Network/networkInterfaces/', variables('sqlSrvDBNicName'))]",
@@ -403,7 +401,7 @@
         {
             "type": "Microsoft.Compute/availabilitySets",
             "name": "[variables('webSrvAvailabilitySetName')]",
-            "apiVersion": "[variables('apiVersion')]",
+            "apiVersion": "2022-08-01",
             "location": "[resourceGroup().location]",
             "tags": {
                 "displayName": "WebSrvAvailabilitySet"
@@ -436,7 +434,7 @@
             "location": "[resourceGroup().location]",
             "sku": {
                 "name": "Standard"
-            },
+        },
             "tags": {
                 "displayName": "Web LB"
             },
@@ -611,7 +609,7 @@
             "name": "[concat(variables('webSrvName'), copyindex())]",
             "type": "Microsoft.Compute/virtualMachines",
             "location": "[resourceGroup().location]",
-            "apiVersion": "[variables('apiVersion')]",
+            "apiVersion": "2022-08-01",
             "copy": {
                 "name": "webSrvMachineLoop",
                 "count": "[variables('webSrvNumbOfInstances')]"
@@ -664,7 +662,7 @@
         {
             "type": "Microsoft.Compute/virtualMachines/extensions",
             "name": "[concat(variables('webSrvName'), copyindex(),'/', variables('vmExtensionName'))]",
-            "apiVersion": "[variables('apiVersion')]",
+            "apiVersion": "2022-08-01",
             "location": "[resourceGroup().location]",
             "copy": {
                 "name": "webSrvMachineLoop",
@@ -694,7 +692,7 @@
         {
             "type": "Microsoft.Compute/virtualMachines/extensions",
             "name": "[concat(variables('sqlSrvDBName'), '/', variables('vmCSExtensionName'))]",
-            "apiVersion": "[variables('apiVersion')]",
+            "apiVersion": "2022-08-01",
             "location": "[resourceGroup().location]",
             "copy": {
                 "name": "sqlSrv14",
