@@ -72,7 +72,8 @@
                 "Standard_DS11",
                 "Standard_DS12",
                 "Standard_DS13",
-                "Standard_DS14"
+                "Standard_DS14",
+                "Standard_B1s"
             ],
             "metadata": {
                 "description": "The size of the SQL VM Created"
