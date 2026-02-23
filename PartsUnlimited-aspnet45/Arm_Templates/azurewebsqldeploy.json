@@ -81,7 +81,7 @@
         }
     },
     "variables": {
-        "apiVersion": "2015-06-15",
+        "apiVersion": "2022-09-01",
         "storageName": "[concat(parameters('envPrefixName'), 'stg', uniqueString(resourceGroup().id))]",
         "vhdContainer": "vhds",
         "virtualNetworkName": "[concat(parameters('envPrefixName'), 'Vnet')]",
