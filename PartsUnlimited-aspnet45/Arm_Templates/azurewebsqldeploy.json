@@ -33,11 +33,7 @@
             "type": "string",
             "allowedValues": [
                 "Standard_D2ls_v5",
-                "Standard_D2lds_v5",
-                "Standard_A1_v2",
-                "Standard_B1ms",
-                "Standard_D1",
-                "Standard_D1_v2"
+                "Standard_D2lds_v5"
             ],
             "metadata": {
                 "description": "The size of the Web Server VMs Created"
@@ -57,17 +53,13 @@
                 5,
                 6
             ],
-            "defaultValue": 2
+            "defaultValue": 1
         },
         "sqlVMSize": {
             "type": "string",
             "allowedValues": [
                 "Standard_D2ls_v5",
-                "Standard_D2lds_v5",
-                "Standard_A1_v2",
-                "Standard_B1ms",
-                "Standard_D1",
-                "Standard_D1_v2"
+                "Standard_D2lds_v5"
             ],
             "metadata": {
                 "description": "The size of the SQL VM Created"
