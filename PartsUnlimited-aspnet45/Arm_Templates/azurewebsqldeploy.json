@@ -33,12 +33,16 @@
             "type": "string",
             "allowedValues": [
                 "Standard_D2ls_v5",
-                "Standard_D2lds_v5"
+                "Standard_D2lds_v5",
+                "Standard_A1_v2",
+                "Standard_B1ms",
+                "Standard_D1",
+                "Standard_D1_v2"
             ],
             "metadata": {
                 "description": "The size of the Web Server VMs Created"
             },
-            "defaultValue": "Standard_D2ls_v5"
+            "defaultValue": "Standard_D1_v2"
         },
         "numberOfWebSrvs": {
             "type": "int",
@@ -59,12 +63,16 @@
             "type": "string",
             "allowedValues": [
                 "Standard_D2ls_v5",
-                "Standard_D2lds_v5"
+                "Standard_D2lds_v5",
+                "Standard_A1_v2",
+                "Standard_B1ms",
+                "Standard_D1",
+                "Standard_D1_v2"
             ],
             "metadata": {
                 "description": "The size of the SQL VM Created"
             },
-            "defaultValue": "Standard_D2ls_v5"
+            "defaultValue": "Standard_D1_v2"
         },
         "storageAccountType": {
             "type": "string",
@@ -297,7 +305,7 @@
   "name": "[variables('storageName')]",
   "type": "Microsoft.Storage/storageAccounts",
   "location": "[resourceGroup().location]",
-  "apiVersion": "2022-09-01",
+  "apiVersion": "[variables('apiVersion')]",
   "sku": {
     "name": "[parameters('storageAccountType')]"
   },
