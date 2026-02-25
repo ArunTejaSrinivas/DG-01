@@ -33,8 +33,7 @@
             "type": "string",
             "allowedValues": [
                 "Standard_D2ls_v5",
-                "Standard_D2lds_v5",
-                "Standard_D4ls_v5"
+                "Standard_D2lds_v5"
             ],
             "metadata": {
                 "description": "The size of the Web Server VMs Created"
@@ -60,8 +59,7 @@
             "type": "string",
             "allowedValues": [
                 "Standard_D2ls_v5",
-                "Standard_D2lds_v5",
-                "Standard_D4ls_v5"
+                "Standard_D2lds_v5"
             ],
             "metadata": {
                 "description": "The size of the SQL VM Created"
